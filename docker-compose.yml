@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+
+  # ── REST API ─────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      FORCE_MOCK: "false"
+      WHISPER_MODEL: base
+      HF_TOKEN: ${HF_TOKEN:-}
+      UPLOAD_DIR: /data/uploads
+      RESULTS_DIR: /data/processed
+      MAX_FILE_SIZE_MB: "200"
+    volumes:
+      - call_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - platform_net
+
+  # ── Streamlit Dashboard ───────────────────────────────────────────────────
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000
+      FORCE_MOCK: "true"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - platform_net
+    restart: unless-stopped
+
+volumes:
+  call_data:
+
+networks:
+  platform_net:
+    driver: bridge

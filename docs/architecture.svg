@@ -1,0 +1,214 @@
+<svg viewBox="0 0 980 540" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', monospace, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#040810"/>
+      <stop offset="100%" stop-color="#080f1e"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#00c8dc" opacity="0.7"/>
+    </marker>
+    <marker id="arr-dim" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="rgba(0,200,220,0.3)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="980" height="540" fill="url(#bg)" rx="12"/>
+
+  <!-- Grid pattern -->
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+    <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(0,200,220,0.03)" stroke-width="1"/>
+  </pattern>
+  <rect width="980" height="540" fill="url(#grid)"/>
+
+  <!-- Top glow line -->
+  <line x1="0" y1="1" x2="980" y2="1" stroke="url(#topgrad)" stroke-width="1.5"/>
+  <defs>
+    <linearGradient id="topgrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="50%" stop-color="#00c8dc"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Title -->
+  <text x="490" y="32" text-anchor="middle" fill="#cce8f0" font-size="13" font-weight="700" letter-spacing="0.5">CallSense AI · System Architecture</text>
+  <text x="490" y="50" text-anchor="middle" fill="#00c8dc" font-size="8" font-family="monospace" letter-spacing="2.5">SPEECH-TO-TEXT + NLP ANALYTICS PLATFORM</text>
+
+  <!-- Lane headers -->
+  <text x="72"  y="74" text-anchor="middle" fill="#1e3a4a" font-size="8" font-family="monospace" letter-spacing="1.5">AUDIO INPUT</text>
+  <text x="210" y="74" text-anchor="middle" fill="#1e3a4a" font-size="8" font-family="monospace" letter-spacing="1.5">TRANSCRIPTION</text>
+  <text x="380" y="74" text-anchor="middle" fill="#1e3a4a" font-size="8" font-family="monospace" letter-spacing="1.5">DIARIZATION</text>
+  <text x="550" y="74" text-anchor="middle" fill="#1e3a4a" font-size="8" font-family="monospace" letter-spacing="1.5">NLP ENGINE</text>
+  <text x="730" y="74" text-anchor="middle" fill="#1e3a4a" font-size="8" font-family="monospace" letter-spacing="1.5">DASHBOARD</text>
+  <text x="900" y="74" text-anchor="middle" fill="#1e3a4a" font-size="8" font-family="monospace" letter-spacing="1.5">OUTPUT</text>
+
+  <!-- Vertical dividers -->
+  <line x1="140" y1="65" x2="140" y2="500" stroke="rgba(0,200,220,0.06)" stroke-width="1" stroke-dasharray="4,6"/>
+  <line x1="295" y1="65" x2="295" y2="500" stroke="rgba(0,200,220,0.06)" stroke-width="1" stroke-dasharray="4,6"/>
+  <line x1="460" y1="65" x2="460" y2="500" stroke="rgba(0,200,220,0.06)" stroke-width="1" stroke-dasharray="4,6"/>
+  <line x1="640" y1="65" x2="640" y2="500" stroke="rgba(0,200,220,0.06)" stroke-width="1" stroke-dasharray="4,6"/>
+  <line x1="820" y1="65" x2="820" y2="500" stroke="rgba(0,200,220,0.06)" stroke-width="1" stroke-dasharray="4,6"/>
+
+  <!-- ══ AUDIO INPUT ══ -->
+  <rect x="8" y="84" width="128" height="55" rx="6" fill="#0c1525" stroke="#00c8dc" stroke-width="1.5"/>
+  <text x="72" y="105" text-anchor="middle" fill="#00c8dc" font-size="10" font-weight="700">Audio Upload</text>
+  <text x="72" y="120" text-anchor="middle" fill="#4a6a7a" font-size="8">WAV · MP3 · MP4 · FLAC</text>
+  <text x="72" y="132" text-anchor="middle" fill="#4a6a7a" font-size="8">REST API · Dashboard</text>
+
+  <rect x="8" y="150" width="128" height="50" rx="6" fill="#0c1525" stroke="rgba(0,200,220,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="72" y="170" text-anchor="middle" fill="#7a9aaa" font-size="9" font-weight="600">Demo Mode</text>
+  <text x="72" y="183" text-anchor="middle" fill="#4a6a7a" font-size="8">Synthetic call transcripts</text>
+  <text x="72" y="195" text-anchor="middle" fill="#4a6a7a" font-size="8">No audio required</text>
+
+  <!-- ══ TRANSCRIPTION ══ -->
+  <rect x="148" y="84" width="140" height="75" rx="6" fill="#0c1525" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="218" y="104" text-anchor="middle" fill="#86efac" font-size="10" font-weight="700">Whisper Engine</text>
+  <rect x="156" y="112" width="124" height="18" rx="3" fill="#0a1a0a"/>
+  <text x="218" y="124" text-anchor="middle" fill="#22c55e" font-size="8">faster-whisper (primary)</text>
+  <rect x="156" y="134" width="124" height="18" rx="3" fill="#0a1a0a"/>
+  <text x="218" y="146" text-anchor="middle" fill="#22c55e" font-size="8">openai-whisper (fallback)</text>
+  <text x="218" y="169" text-anchor="middle" fill="#4a6a7a" font-size="8">tiny/base/small/medium/large-v3</text>
+
+  <rect x="148" y="170" width="140" height="45" rx="6" fill="#0c1525" stroke="rgba(34,197,94,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="218" y="189" text-anchor="middle" fill="#7a9aaa" font-size="9" font-weight="600">Word Timestamps</text>
+  <text x="218" y="202" text-anchor="middle" fill="#4a6a7a" font-size="8">VAD filtering · Language detect</text>
+
+  <!-- ══ DIARIZATION ══ -->
+  <rect x="303" y="84" width="150" height="75" rx="6" fill="#0c1525" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="378" y="104" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">Speaker Diarization</text>
+  <rect x="311" y="112" width="134" height="18" rx="3" fill="#1a0e00"/>
+  <text x="378" y="124" text-anchor="middle" fill="#f59e0b" font-size="8">pyannote.audio 3.1 (neural)</text>
+  <rect x="311" y="134" width="134" height="18" rx="3" fill="#1a0e00"/>
+  <text x="378" y="146" text-anchor="middle" fill="#f59e0b" font-size="8">Energy-based (fallback)</text>
+  <text x="378" y="169" text-anchor="middle" fill="#4a6a7a" font-size="8">Max overlap speaker assignment</text>
+
+  <!-- Emotion box -->
+  <rect x="303" y="170" width="150" height="60" rx="6" fill="#0c1525" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="378" y="190" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">Emotion Detection</text>
+  <rect x="311" y="197" width="134" height="15" rx="3" fill="#12041a"/>
+  <text x="378" y="208" text-anchor="middle" fill="#a78bfa" font-size="8">DistilRoBERTa (transformer)</text>
+  <rect x="311" y="215" width="134" height="15" rx="3" fill="#12041a"/>
+  <text x="378" y="226" text-anchor="middle" fill="#a78bfa" font-size="8">NRC Lexicon (no-GPU fallback)</text>
+
+  <!-- ══ NLP ENGINE ══ -->
+  <rect x="468" y="84" width="165" height="205" rx="6" fill="#0c1525" stroke="#00c8dc" stroke-width="1.5"/>
+  <text x="550" y="104" text-anchor="middle" fill="#cce8f0" font-size="10" font-weight="700">NLP Analytics Pipeline</text>
+
+  <rect x="476" y="111" width="149" height="22" rx="3" fill="#041014"/>
+  <text x="550" y="126" text-anchor="middle" fill="#00c8dc" font-size="8">Sentiment: VADER + TextBlob ensemble</text>
+
+  <rect x="476" y="137" width="149" height="22" rx="3" fill="#041014"/>
+  <text x="550" y="152" text-anchor="middle" fill="#00c8dc" font-size="8">Topic Detection: Rule-based NLU</text>
+
+  <rect x="476" y="163" width="149" height="22" rx="3" fill="#041014"/>
+  <text x="550" y="178" text-anchor="middle" fill="#00c8dc" font-size="8">Keywords: TF-IDF + NER extraction</text>
+
+  <rect x="476" y="189" width="149" height="22" rx="3" fill="#041014"/>
+  <text x="550" y="204" text-anchor="middle" fill="#00c8dc" font-size="8">Summary: Extractive sentence scoring</text>
+
+  <rect x="476" y="215" width="149" height="22" rx="3" fill="#041014"/>
+  <text x="550" y="230" text-anchor="middle" fill="#00c8dc" font-size="8">Business: CSAT · Escalation · Resolution</text>
+
+  <rect x="476" y="241" width="149" height="22" rx="3" fill="#041014"/>
+  <text x="550" y="256" text-anchor="middle" fill="#00c8dc" font-size="8">Speaker stats: Talk time · Sentiment</text>
+
+  <text x="550" y="280" text-anchor="middle" fill="#4a6a7a" font-size="8">spaCy NER (optional) · UMAP embeddings</text>
+
+  <!-- ══ DASHBOARD ══ -->
+  <rect x="648" y="84" width="164" height="290" rx="6" fill="#0c1525" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="730" y="104" text-anchor="middle" fill="#fce7f3" font-size="10" font-weight="700">Streamlit Dashboard</text>
+  <text x="730" y="116" text-anchor="middle" fill="#4a6a7a" font-size="7">6 panels · terminal neon aesthetic</text>
+
+  <rect x="656" y="123" width="148" height="24" rx="3" fill="#1a0614"/>
+  <text x="730" y="138" text-anchor="middle" fill="#f472b6" font-size="8">🎙 Transcript · Speaker timeline</text>
+
+  <rect x="656" y="151" width="148" height="24" rx="3" fill="#1a0614"/>
+  <text x="730" y="166" text-anchor="middle" fill="#f472b6" font-size="8">📊 Sentiment gauge + timeline</text>
+
+  <rect x="656" y="179" width="148" height="24" rx="3" fill="#1a0614"/>
+  <text x="730" y="194" text-anchor="middle" fill="#f472b6" font-size="8">🧠 Topics radar + keyword cloud</text>
+
+  <rect x="656" y="207" width="148" height="24" rx="3" fill="#1a0614"/>
+  <text x="730" y="222" text-anchor="middle" fill="#f472b6" font-size="8">😐 Emotions · per-speaker breakdown</text>
+
+  <rect x="656" y="235" width="148" height="24" rx="3" fill="#1a0614"/>
+  <text x="730" y="250" text-anchor="middle" fill="#f472b6" font-size="8">💼 Business KPIs · recommendations</text>
+
+  <rect x="656" y="263" width="148" height="24" rx="3" fill="#1a0614"/>
+  <text x="730" y="278" text-anchor="middle" fill="#f472b6" font-size="8">⬆ Upload · REST API integration</text>
+
+  <text x="656" y="305" fill="#4a6a7a" font-size="7.5">• Plotly interactive charts</text>
+  <text x="656" y="317" fill="#4a6a7a" font-size="7.5">• Real-time WebSocket progress</text>
+  <text x="656" y="329" fill="#4a6a7a" font-size="7.5">• Waveform visualization</text>
+  <text x="656" y="341" fill="#4a6a7a" font-size="7.5">• JetBrains Mono + DM Serif</text>
+  <text x="656" y="353" fill="#4a6a7a" font-size="7.5">• Demo mode (no audio needed)</text>
+  <text x="656" y="365" fill="#4a6a7a" font-size="7.5">• Global call filters</text>
+
+  <!-- ══ OUTPUT ══ -->
+  <rect x="828" y="84" width="140" height="60" rx="6" fill="#0c1525" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="898" y="104" text-anchor="middle" fill="#86efac" font-size="10" font-weight="700">Business KPIs</text>
+  <text x="898" y="118" text-anchor="middle" fill="#22c55e" font-size="8">CSAT · Agent Score · NPS</text>
+  <text x="898" y="130" text-anchor="middle" fill="#22c55e" font-size="8">Escalation risk · Resolution</text>
+  <text x="898" y="142" text-anchor="middle" fill="#4a6a7a" font-size="7.5">CLV-impact quantified</text>
+
+  <rect x="828" y="156" width="140" height="55" rx="6" fill="#0c1525" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="898" y="175" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="700">Alert System</text>
+  <text x="898" y="189" text-anchor="middle" fill="#ef4444" font-size="8">High escalation flags</text>
+  <text x="898" y="201" text-anchor="middle" fill="#ef4444" font-size="8">Negative emotion spikes</text>
+  <text x="898" y="213" text-anchor="middle" fill="#4a6a7a" font-size="7.5">Real-time WebSocket push</text>
+
+  <rect x="828" y="223" width="140" height="55" rx="6" fill="#0c1525" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="898" y="242" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">JSON Export</text>
+  <text x="898" y="256" text-anchor="middle" fill="#f59e0b" font-size="8">Full analysis per call</text>
+  <text x="898" y="268" text-anchor="middle" fill="#f59e0b" font-size="8">Segments · Speakers · Emotions</text>
+  <text x="898" y="280" text-anchor="middle" fill="#4a6a7a" font-size="7.5">REST API · disk cache</text>
+
+  <rect x="828" y="290" width="140" height="50" rx="6" fill="#0c1525" stroke="#a78bfa" stroke-width="1"/>
+  <text x="898" y="308" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">API Responses</text>
+  <text x="898" y="322" text-anchor="middle" fill="#a78bfa" font-size="8">/analyse · /calls · /stats</text>
+  <text x="898" y="334" text-anchor="middle" fill="#4a6a7a" font-size="7.5">OpenAPI · WebSocket /ws</text>
+
+  <!-- ══ FLOW ARROWS ══ -->
+  <!-- Audio → Transcription -->
+  <line x1="136" y1="111" x2="147" y2="120" stroke="#00c8dc" stroke-width="1.8" marker-end="url(#arr)"/>
+  <!-- Transcription → Diarization -->
+  <line x1="288" y1="121" x2="302" y2="121" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arr)"/>
+  <!-- Diarization → NLP -->
+  <line x1="453" y1="135" x2="467" y2="155" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <!-- Emotion → NLP -->
+  <line x1="453" y1="196" x2="467" y2="210" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- NLP → Dashboard -->
+  <line x1="633" y1="170" x2="647" y2="200" stroke="#00c8dc" stroke-width="1.8" marker-end="url(#arr)"/>
+  <!-- Dashboard → Outputs -->
+  <line x1="812" y1="145" x2="827" y2="135" stroke="#f472b6" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="812" y1="200" x2="827" y2="200" stroke="#f472b6" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="812" y1="240" x2="827" y2="255" stroke="#f472b6" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="812" y1="280" x2="827" y2="305" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arr-dim)"/>
+
+  <!-- FastAPI box -->
+  <rect x="8" y="390" width="960" height="55" rx="6" fill="#0c1525" stroke="rgba(0,200,220,0.2)" stroke-width="1"/>
+  <text x="490" y="410" text-anchor="middle" fill="#00c8dc" font-size="9" font-weight="700" font-family="monospace" letter-spacing="1">REST API  ·  FastAPI + Uvicorn  ·  WebSocket Progress  ·  OpenAPI Docs  ·  Auth-Ready</text>
+  <text x="490" y="426" text-anchor="middle" fill="#4a6a7a" font-size="8" font-family="monospace">POST /analyse  ·  POST /analyse/text  ·  GET /calls/{id}  ·  GET /stats  ·  WS /ws/progress/{job_id}</text>
+  <text x="490" y="440" text-anchor="middle" fill="#4a6a7a" font-size="8" font-family="monospace">Docker  ·  docker-compose.yml  ·  Multi-stage build  ·  GitHub Actions CI/CD  ·  40+ tests</text>
+
+  <!-- Legend -->
+  <rect x="8" y="460" width="960" height="70" rx="6" fill="rgba(12,21,37,0.8)" stroke="rgba(0,200,220,0.06)" stroke-width="1"/>
+  <text x="24" y="476" fill="#00c8dc" font-size="8" font-family="monospace" letter-spacing="1.5">SENIOR FEATURES:</text>
+  <text x="24" y="492" fill="#4a6a7a" font-size="8">◉ faster-whisper CTranslate2 (5-10x faster than vanilla Whisper)</text>
+  <text x="24" y="506" fill="#4a6a7a" font-size="8">◉ pyannote 3.1 neural diarization + energy-based fallback</text>
+  <text x="24" y="520" fill="#4a6a7a" font-size="8">◉ 7-class emotion (DistilRoBERTa + NRC lexicon fallback)</text>
+  <text x="240" y="492" fill="#4a6a7a" font-size="8">◉ VADER+TextBlob ensemble sentiment per segment</text>
+  <text x="240" y="506" fill="#4a6a7a" font-size="8">◉ CSAT + Agent score + Escalation risk (business KPIs)</text>
+  <text x="240" y="520" fill="#4a6a7a" font-size="8">◉ WebSocket real-time progress streaming</text>
+  <text x="460" y="492" fill="#4a6a7a" font-size="8">◉ TF-IDF keyword extraction + spaCy NER</text>
+  <text x="460" y="506" fill="#4a6a7a" font-size="8">◉ Extractive call summarisation</text>
+  <text x="460" y="520" fill="#4a6a7a" font-size="8">◉ Multi-backend auto-selection with graceful fallback</text>
+  <text x="680" y="492" fill="#4a6a7a" font-size="8">◉ Mock mode for CI/CD (no GPU required)</text>
+  <text x="680" y="506" fill="#4a6a7a" font-size="8">◉ Docker multi-stage + docker-compose stack</text>
+  <text x="680" y="520" fill="#4a6a7a" font-size="8">◉ FastAPI OpenAPI docs + WebSocket endpoint</text>
+</svg>

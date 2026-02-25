@@ -1,0 +1,32 @@
+# ── Core NLP ──────────────────────────────────────────────────────────────────
+vaderSentiment==3.3.2
+textblob==0.18.0
+scikit-learn==1.4.1
+numpy==1.26.4
+pandas==2.2.1
+nltk==3.8.1
+
+# ── API ───────────────────────────────────────────────────────────────────────
+fastapi==0.110.0
+uvicorn[standard]==0.28.0
+python-multipart==0.0.9
+pydantic==2.6.3
+websockets==12.0
+
+# ── Dashboard ─────────────────────────────────────────────────────────────────
+streamlit==1.32.0
+plotly==5.20.0
+
+# ── Speech / Audio (heavy – install separately) ───────────────────────────────
+# faster-whisper==1.0.3          # primary transcription backend
+# openai-whisper==20231117       # fallback transcription
+# librosa==0.10.1                # audio analysis + energy diarization
+# soundfile==0.12.1              # audio I/O
+# pyannote.audio==3.1.1          # neural speaker diarization (requires HF token)
+
+# ── Emotion / Embeddings (optional) ──────────────────────────────────────────
+# transformers==4.38.0           # transformer-based emotion detection
+# torch==2.2.0                   # deep learning backend
+# sentence-transformers==2.6.0   # sentence embeddings
+# umap-learn==0.5.6              # UMAP dimensionality reduction
+# spacy==3.7.4                   # NER + linguistic features
